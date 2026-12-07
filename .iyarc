@@ -1,0 +1,27 @@
+# Excluded advisories for yarn audit (reviewed 7th December 2026)
+#
+# All excluded advisories below are moderate severity DoS issues that only
+# exist in the dev toolchain (no production exposure) and cannot be fixed
+# by upgrading within supported version ranges.
+
+# minimatch: DoS via globparts amplification (moderate)
+# minimatch 10.2.6 is pulled in by nyc 18 (latest release, which still
+# declares minimatch/glob ^10-^13) and typedoc 0.28 (capped below 0.29 by
+# typedoc-plugin-missing-exports). Fix requires minimatch >=11.0.1, which
+# neither tool supports yet.
+GHSA-g3hv-75wg-m249
+
+# minimatch: minimatch.escape() output matches more or less than the literal input (moderate)
+# Same blocker as above: minimatch 10.2.6 via nyc 18 and typedoc 0.28.
+# Fix requires minimatch >=11.0.8, which neither tool supports yet.
+GHSA-c859-jr93-m5j4
+
+# glob: `ignore` patterns lack the braceExpandMax limit applied to `pattern` (moderate)
+# glob 13.0.7 is pulled in by nyc 18 (latest release, declares glob ^13.0.6).
+# Fix requires glob >=14.0.6, which nyc does not support yet.
+GHSA-qxr8-q827-836c
+
+# glob: absolute `ignore` pattern silently bypassed when root/cwd contains braces (moderate)
+# glob 7.2.3 is pulled in by alsatian and temp>rimraf, both unmaintained.
+# Fix requires glob >=14.0.6, a breaking major change for those packages.
+GHSA-c6wh-w8c3-cv3g
