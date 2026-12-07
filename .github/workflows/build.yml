@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Install Node.JS Version
         shell: bash -l -eo pipefail {0}
@@ -28,7 +28,7 @@ jobs:
       matrix:
         runtime: ["22", "24", "26"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Install Node.JS Version
         shell: bash -l -eo pipefail {0}
