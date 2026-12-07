@@ -1,0 +1,36 @@
+{
+    "resource": "/smoke/ping",
+    "path": "/smoke/ping",
+    "httpMethod": "GET",
+    "headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-Amzn-Trace-Id": "Root=1-5eabc1def21ab23abcd12345;Sampled=1"
+    },
+    "queryStringParameters": null,
+    "pathParameters": null,
+    "stageVariables": null,
+    "requestContext": {
+        "accountId": "123456789012",
+        "apiId": "a1b2c3def4",
+        "domainName": "a1b2c3def4.execute-api.eu-west-1.amazonaws.com",
+        "domainPrefix": "a1b2c3def4",
+        "requestId": "CpBu42FvoacEV0wGA10wGGZkAqrIsSf+oRNunTTPS00cN3f7aY==",
+        "protocol": "HTTP/1.1",
+        "httpMethod": "GET",
+        "path": "/smoke/ping",
+        "stage": "prod",
+        "sourceIp": "52.95.228.4",
+        "userAgent": "ts-lambda-api-smoke-test",
+        "requestTime": "07/Dec/2026:15:00:00 +0000",
+        "requestTimeEpoch": 1796742000000,
+        "identity": {
+            "apiKey": null,
+            "sourceIp": "52.95.228.4",
+            "userAgent": "ts-lambda-api-smoke-test",
+            "cognitoIdentityPoolId": null
+        }
+    },
+    "body": null,
+    "isBase64Encoded": false
+}

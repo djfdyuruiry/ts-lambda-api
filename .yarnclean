@@ -59,3 +59,5 @@ LICENSE
 !xunit-viewer/**/*
 !istanbul-reports/**/*
 !yaml/**/*
+# @types/node >=26 references test/reporters.d.ts from index.d.ts (node:test reporters API)
+!@types/node/**/*

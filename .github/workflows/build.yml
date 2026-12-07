@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Install Node.JS Version
         shell: bash -l -eo pipefail {0}
@@ -19,3 +19,27 @@ jobs:
       - name: Test
         shell: bash -l -eo pipefail {0}
         run: nvm use && yarn test
+
+  smoke-test:
+    name: Lambda runtime smoke test (nodejs:${{ matrix.runtime }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Node.JS Version
+        shell: bash -l -eo pipefail {0}
+        run: nvm install && nvm use
+
+      - name: Build package (dist)
+        shell: bash -l -eo pipefail {0}
+        run: yarn install && npx tsc
+
+      - name: Smoke test against public.ecr.aws/lambda/nodejs:${{ matrix.runtime }}
+        shell: bash -l -eo pipefail {0}
+        env:
+          RUNTIME_IMAGE: public.ecr.aws/lambda/nodejs:${{ matrix.runtime }}
+        run: yarn smoke-test
