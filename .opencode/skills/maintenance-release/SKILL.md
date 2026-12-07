@@ -1,12 +1,13 @@
 ---
 name: Maintenance Release
-description: Perform a ts-lambda-api maintenance release - cut a release/vX.Y.Z branch, analyse and clear yarn audit failures, verify build and tests, bump the version, regenerate docs, then commit and push. Use when the user asks for a maintenance release, a version bump release, or to fix/analyse yarn audit failures.
+description: Perform a ts-lambda-api maintenance release - cut a release/vX.Y.Z branch, analyse and clear yarn audit failures, verify build, tests, and AWS Lambda runtime support, bump the version, regenerate docs, then commit and push. Use when the user asks for a maintenance release, a version bump release, or to fix/analyse yarn audit failures.
 ---
 
 # Maintenance Release
 
 Release workflow for ts-lambda-api: cut a `release/vX.Y.Z` branch, clear `yarn audit`
-failures, verify everything, bump the version, regenerate docs, then commit and push.
+failures, verify build, tests, and AWS Lambda runtime support, bump the version,
+regenerate docs, then commit and push.
 
 **Hard rules:** never commit until the audit gate is clean AND the user has explicitly
 approved the changes. Never exclude a production-exposed advisory without an explicit
@@ -87,11 +88,30 @@ user decision.
      the pass/fail counts in `.test_results/results.tap` (`grep -c '^ok '` /
      `grep -c '^not ok'`).
 
-8. **Version bump + docs** — bump `version` in package.json to the new X.Y.Z, then
+8. **Verify AWS Lambda runtime support** — the package executes inside the AWS
+   Lambda Node.js runtimes, where local test runs cannot see runtime-specific
+   failures:
+   - `corepack yarn smoke-test` npm-packs the repo (the shipped artifact is
+     `dist/**` plus package.json metadata), installs only production deps into a
+     scratch app, and invokes a dummy controller endpoint through `aws-lambda-rie`
+     inside `public.ecr.aws/lambda/nodejs:26`. Needs Docker and `dist/` from
+     step 7. Expect exit 0 and a 200/pong response.
+   - When the release changes production dependencies (dependencies/resolutions),
+     the Node baseline, or the build output, repeat for every runtime in the CI
+     matrix: `RUNTIME_IMAGE=public.ecr.aws/lambda/nodejs:22 corepack yarn smoke-test`
+     and `:24` — this is what the `smoke-test` CI job does.
+   - Hard constraint: every Lambda Node.js runtime launches with
+     `--no-experimental-require-module`, so an ESM-only production dependency fails
+     at init with `ERR_REQUIRE_ESM` while plain local Node (which allows require(esm))
+     passes. Production deps must stay require()-compatible CJS — e.g. inversify
+     must remain on 7.x because 8.x is ESM-only. The smoke test is the regression
+     guard for this.
+
+9. **Version bump + docs** — bump `version` in package.json to the new X.Y.Z, then
    `corepack yarn build` (lint + tsc + typedoc; regenerates `docs/` and embeds the new
    version). Re-check `git diff package.json` after the build for stray rewrites.
 
-9. **Approval, commit, push** — present the user a summary: lockfile diff stat,
+10. **Approval, commit, push** — present the user a summary: lockfile diff stat,
    `.iyarc` contents, verification results, and the advisory before/after counts.
    Wait for approval. Then commit everything (yarn.lock, .iyarc, package.json, docs/)
    with subject `vX.Y.Z: <description>`, push with `git push -u origin release/vX.Y.Z`,
@@ -111,3 +131,6 @@ user decision.
   supersedes them; mention this rather than merging both.
 - GitHub's push output reports vulnerabilities on the DEFAULT branch; they only clear
   after the release branch is merged.
+- The smoke test needs Docker and a built `dist/` (it npm-packs the repo root and
+  fails fast with a clear message otherwise). A failure that only reproduces inside
+  the container is a runtime compatibility issue (step 8), not a flaky test.
