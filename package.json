@@ -15,7 +15,8 @@
     "lint": "eslint 'src/**/*.ts'",
     "shell": "$SHELL",
     "improved-audit": "improved-yarn-audit --fail-on-missing-exclusions",
-    "test": "yarn build-all && yarn improved-audit && scripts/runTests.sh"
+    "smoke-test": "scripts/smokeLambda/runSmokeTest.sh",
+    "test": "yarn build-all && yarn improved-audit && scripts/runTests.sh && yarn smoke-test"
   },
   "main": "dist/ts-lambda-api.js",
   "typings": "dist/ts-lambda-api.d.ts",
