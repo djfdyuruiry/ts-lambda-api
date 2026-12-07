@@ -12,14 +12,14 @@
 <li><a href="" aria-current="page">CommonConnectionOptions</a></li></ul>
 <h1>Interface CommonConnectionOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">CommonConnectionOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#alpnprotocols">ALPNProtocols</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="../types/_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferView</a><span class="tsd-signature-symbol">&lt;</span><a href="../types/_internal_.ArrayBufferLike.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferLike</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#enabletrace">enableTrace</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#rejectunauthorized">rejectUnauthorized</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#requestcert">requestCert</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#requestocsp">requestOCSP</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#securecontext">secureContext</a><span class="tsd-signature-symbol">?:</span> <a href="_internal_.SecureContext.html" class="tsd-signature-type tsd-kind-interface">SecureContext</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#snicallback">SNICallback</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">servername</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">cb</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">err</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Error</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">ctx</span><span class="tsd-signature-symbol">?:</span> <a href="_internal_.SecureContext.html" class="tsd-signature-type tsd-kind-interface">SecureContext</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
-<section class="tsd-panel tsd-hierarchy" data-refl="14635">
+<section class="tsd-panel tsd-hierarchy" data-refl="12578">
 <h4>Hierarchy (<a href="../hierarchy.html#<internal>.CommonConnectionOptions">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">CommonConnectionOptions</span>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="_internal_.ConnectionOptions.html" class="tsd-signature-type tsd-kind-interface">ConnectionOptions</a></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:526</li></ul></aside>
+<li>Defined in node_modules/@types/node/tls.d.ts:533</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -41,11 +41,15 @@
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="alpnprotocols"><code class="tsd-tag">Optional</code><span>ALPN<wbr/>Protocols</span><a href="#alpnprotocols" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ALPNProtocols</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="../types/_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferView</a><span class="tsd-signature-symbol">&lt;</span><a href="../types/_internal_.ArrayBufferLike.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferLike</a><span class="tsd-signature-symbol">&gt;</span></div>
-<div class="tsd-comment tsd-typography"><p>An array of strings or a Buffer naming possible ALPN protocols.
-(Protocols should be ordered by their priority.)</p>
+<div class="tsd-comment tsd-typography"><p>An array of strings, or a single <code>Buffer</code>, <code>TypedArray</code>, or <code>DataView</code> containing the supported
+ALPN protocols. Buffers should have the format <code>[len][name][len][name]...</code>
+e.g. <code>'\x08http/1.1\x08http/1.0'</code>, where the <code>len</code> byte is the length of the
+next protocol name. Passing an array is usually much simpler, e.g.
+<code>['http/1.1', 'http/1.0']</code>. Protocols earlier in the list have higher
+preference than those later.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:547</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:558</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="enabletrace"><code class="tsd-tag">Optional</code><span>enable<wbr/>Trace</span><a href="#enabletrace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">enableTrace</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -59,7 +63,7 @@ used to debug TLS connection problems.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:536</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:543</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="rejectunauthorized"><code class="tsd-tag">Optional</code><span>reject<wbr/>Unauthorized</span><a href="#rejectunauthorized" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rejectUnauthorized</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -74,7 +78,7 @@ effect if requestCert is true.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:564</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:575</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="requestcert"><code class="tsd-tag">Optional</code><span>request<wbr/>Cert</span><a href="#requestcert" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">requestCert</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -83,7 +87,7 @@ connect and attempt to verify that certificate. Defaults to
 false.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:542</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:549</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="requestocsp"><code class="tsd-tag">Optional</code><span>request<wbr/>OCSP</span><a href="#requestocsp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">requestOCSP</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -92,14 +96,14 @@ added to the client hello and an 'OCSPResponse' event will be
 emitted on the socket before establishing a secure communication.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:570</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:581</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="securecontext"><code class="tsd-tag">Optional</code><span>secure<wbr/>Context</span><a href="#securecontext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">secureContext</span><span class="tsd-signature-symbol">?:</span> <a href="_internal_.SecureContext.html" class="tsd-signature-type tsd-kind-interface">SecureContext</a></div>
 <div class="tsd-comment tsd-typography"><p>An optional TLS context object from tls.createSecureContext()</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:530</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/tls.d.ts:537</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="snicallback"><code class="tsd-tag">Optional</code><span>SNI<wbr/>Callback</span><a href="#snicallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">SNICallback</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">servername</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">cb</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">err</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Error</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">ctx</span><span class="tsd-signature-symbol">?:</span> <a href="_internal_.SecureContext.html" class="tsd-signature-type tsd-kind-interface">SecureContext</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></div>
@@ -112,7 +116,7 @@ SecureContext.) If SNICallback wasn't provided the default callback
 with high-level API will be used (see below).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/tls.d.ts:557</li></ul></aside></section></section></details></div>
+<li>Defined in node_modules/@types/node/tls.d.ts:568</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

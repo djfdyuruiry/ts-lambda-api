@@ -11,13 +11,10 @@
 <li><a href="../modules/_internal_.html">&lt;internal&gt;</a></li>
 <li><a href="" aria-current="page">ReadableStreamBYOBRequest</a></li></ul>
 <h1>Interface ReadableStreamBYOBRequest</h1></div>
-<section class="tsd-panel tsd-comment">
-<div class="tsd-comment tsd-typography"><p><a href="https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest">MDN Reference</a></p>
-</div></section>
-<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ReadableStreamBYOBRequest</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#view">view</a><span class="tsd-signature-symbol">:</span> <a href="_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-interface">ArrayBufferView</a><span class="tsd-signature-symbol">&lt;</span><a href="../types/_internal_.ArrayBufferLike.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferLike</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#respond-1">respond</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">bytesWritten</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#respondwithnewview-1">respondWithNewView</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-interface">ArrayBufferView</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ReadableStreamBYOBRequest</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#view">view</a><span class="tsd-signature-symbol">:</span> <a href="../types/_internal_.NonSharedArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">NonSharedArrayBufferView</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#respond-1">respond</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">bytesWritten</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#respondwithnewview-1">respondWithNewView</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="../types/_internal_.NonSharedArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">NonSharedArrayBufferView</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/stream/web.d.ts:229</li>
-<li>Defined in node_modules/@types/node/stream/web.d.ts:237</li></ul></aside>
+<li>Defined in node_modules/@types/node/stream/web.d.ts:201</li>
+<li>Defined in node_modules/@types/node/stream/web.d.ts:206</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -37,11 +34,9 @@
 <section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="view"><code class="tsd-tag">Readonly</code><span>view</span><a href="#view" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">view</span><span class="tsd-signature-symbol">:</span> <a href="_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-interface">ArrayBufferView</a><span class="tsd-signature-symbol">&lt;</span><a href="../types/_internal_.ArrayBufferLike.html" class="tsd-signature-type tsd-kind-type-alias">ArrayBufferLike</a><span class="tsd-signature-symbol">&gt;</span></div>
-<div class="tsd-comment tsd-typography"><p><a href="https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest/view">MDN Reference</a></p>
-</div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">view</span><span class="tsd-signature-symbol">:</span> <a href="../types/_internal_.NonSharedArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">NonSharedArrayBufferView</a></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/stream/web.d.ts:231</li></ul></aside></section></section></details>
+<li>Defined in node_modules/@types/node/stream/web.d.ts:202</li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -51,30 +46,26 @@
 <li class="tsd-is-external">
 <div class="tsd-signature tsd-anchor-link" id="respond-1"><span class="tsd-kind-call-signature">respond</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">bytesWritten</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#respond-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p><a href="https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest/respond">MDN Reference</a></p>
-</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">bytesWritten</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/stream/web.d.ts:233</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@types/node/stream/web.d.ts:203</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="respondwithnewview"><span>respond<wbr/>With<wbr/>New<wbr/>View</span><a href="#respondwithnewview" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
 <li class="tsd-is-external">
-<div class="tsd-signature tsd-anchor-link" id="respondwithnewview-1"><span class="tsd-kind-call-signature">respondWithNewView</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-interface">ArrayBufferView</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#respondwithnewview-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="respondwithnewview-1"><span class="tsd-kind-call-signature">respondWithNewView</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="../types/_internal_.NonSharedArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">NonSharedArrayBufferView</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#respondwithnewview-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p><a href="https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest/respondWithNewView">MDN Reference</a></p>
-</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">view</span>: <a href="_internal_.ArrayBufferView.html" class="tsd-signature-type tsd-kind-interface">ArrayBufferView</a></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">view</span>: <a href="../types/_internal_.NonSharedArrayBufferView.html" class="tsd-signature-type tsd-kind-type-alias">NonSharedArrayBufferView</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/stream/web.d.ts:235</li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in node_modules/@types/node/stream/web.d.ts:204</li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

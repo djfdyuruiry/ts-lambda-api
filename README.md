@@ -84,7 +84,7 @@ This project is built on top of the wonderful [lambda-api](https://github.com/je
 
 This is a short guide to creating your first API using `ts-lambda-api`. It is somewhat opinionated about project structure, but most of this can be easily customized.
 
-**Note: Node.js v24.x & Typescript v5.9.x are recommended. Other versions may work perfectly fine, but have not been tested.**
+**Note: Node.js v26.x & Typescript v5.9.x are recommended. Other versions may work perfectly fine, but have not been tested.**
 
 - Create a directory for your project and run `npm init` to create your `package.json`
 
@@ -254,7 +254,7 @@ AWS Lambda container images are a first-class deployment package type. The same 
 #### AWS Node.js base image example
 
 ```dockerfile
-FROM public.ecr.aws/lambda/nodejs:22
+FROM public.ecr.aws/lambda/nodejs:26
 
 WORKDIR ${LAMBDA_TASK_ROOT}
 
@@ -277,7 +277,7 @@ AWS supports overriding the Dockerfile `ENTRYPOINT`, `CMD`, and working director
 #### Non-AWS base image example
 
 ```dockerfile
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 
 ENV NPM_CONFIG_CACHE=/tmp/.npm
 

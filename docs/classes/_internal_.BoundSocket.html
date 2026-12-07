@@ -19,16 +19,20 @@ over the local egress port/IP, via <code>bind(2)</code> semantics.</p>
 <p>Adoption transfers ownership of the socket; afterwards <code>address()</code> and <code>close()</code>
 throw <code>ERR_SOCKET_HANDLE_ADOPTED</code>. A handle that is never adopted must be
 closed to avoid leaking the socket.</p>
+<p>When an adopted <code>BoundSocket</code> connects to a numeric IP literal, <code>connect(2)</code> is
+issued synchronously, so <code>socket.localAddress</code> is resolved once
+<code>socket.connect()</code> returns. Connection failures are still reported via a
+deferred <code>'error'</code> event.</p>
 <pre><code class="js"><span class="hl-5">import</span><span class="hl-1"> </span><span class="hl-6">net</span><span class="hl-1"> </span><span class="hl-5">from</span><span class="hl-1"> </span><span class="hl-2">&#39;node:net&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">bound</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-6">net</span><span class="hl-1">.</span><span class="hl-0">BoundSocket</span><span class="hl-1">();</span><br/><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-7">port</span><span class="hl-1"> } = </span><span class="hl-6">bound</span><span class="hl-1">.</span><span class="hl-0">address</span><span class="hl-1">();</span><br/><span class="hl-6">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-2">`Reserved port </span><span class="hl-3">${</span><span class="hl-6">port</span><span class="hl-3">}</span><span class="hl-2"> for server`</span><span class="hl-1">);</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">server</span><span class="hl-1"> = </span><span class="hl-6">net</span><span class="hl-1">.</span><span class="hl-0">createServer</span><span class="hl-1">();</span><br/><span class="hl-6">server</span><span class="hl-1">.</span><span class="hl-0">listen</span><span class="hl-1">(</span><span class="hl-6">bound</span><span class="hl-1">); </span><span class="hl-8">// Adopt as a server, or pass to new net.Socket() instead.</span>
 </code><button type="button">Copy</button></pre>
 
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-since">
-<h4 class="tsd-anchor-link" id="since">Since<a href="#since" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v24.19.0</p>
+<h4 class="tsd-anchor-link" id="since">Since<a href="#since" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:600</li></ul></aside>
+<li>Defined in node_modules/@types/node/net.d.ts:513</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -64,7 +68,7 @@ closed to avoid leaking the socket.</p>
 <h4 class="tsd-anchor-link" id="since-1">Since<a href="#since-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:604</li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in node_modules/@types/node/net.d.ts:517</li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -79,10 +83,10 @@ closed to avoid leaking the socket.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-since">
-<h4 class="tsd-anchor-link" id="since-2">Since<a href="#since-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v24.19.0</p>
+<h4 class="tsd-anchor-link" id="since-2">Since<a href="#since-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:633</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@types/node/net.d.ts:546</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="address"><span>address</span><a href="#address" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -97,10 +101,10 @@ as <code>server.address()</code> returns.</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-since">
-<h4 class="tsd-anchor-link" id="since-3">Since<a href="#since-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v24.19.0</p>
+<h4 class="tsd-anchor-link" id="since-3">Since<a href="#since-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:612</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@types/node/net.d.ts:525</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="close"><span>close</span><a href="#close" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -112,10 +116,10 @@ as <code>server.address()</code> returns.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-since">
-<h4 class="tsd-anchor-link" id="since-4">Since<a href="#since-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v24.19.0</p>
+<h4 class="tsd-anchor-link" id="since-4">Since<a href="#since-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:628</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@types/node/net.d.ts:541</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="fd"><span>fd</span><a href="#fd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -133,10 +137,10 @@ that do not expose one for sockets (such as Windows).</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-since">
-<h4 class="tsd-anchor-link" id="since-5">Since<a href="#since-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v24.19.0</p>
+<h4 class="tsd-anchor-link" id="since-5">Since<a href="#since-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v26.4.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/net.d.ts:623</li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in node_modules/@types/node/net.d.ts:536</li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

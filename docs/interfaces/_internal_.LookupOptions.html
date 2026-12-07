@@ -13,7 +13,7 @@
 <h1>Interface LookupOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">LookupOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#all">all</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#family">family</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;IPv4&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;IPv6&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#hints">hints</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#order">order</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;ipv4first&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ipv6first&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;verbatim&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#verbatim">verbatim</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:65</li></ul></aside>
+<li>Defined in node_modules/@types/node/dns.d.ts:18</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -42,7 +42,7 @@
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:82</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/dns.d.ts:35</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="family"><code class="tsd-tag">Optional</code><span>family</span><a href="#family" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">family</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;IPv4&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;IPv6&quot;</span></div>
@@ -57,22 +57,22 @@ with <code>{ all: true } (see below)</code>, both IPv4 and IPv6 addresses are re
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:72</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/dns.d.ts:25</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="hints"><code class="tsd-tag">Optional</code><span>hints</span><a href="#hints" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">hints</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>One or more <a href="https://nodejs.org/docs/latest-v24.x/api/dns.html#supported-getaddrinfo-flags">supported <code>getaddrinfo</code></a> flags. Multiple flags may be
+<div class="tsd-comment tsd-typography"><p>One or more <a href="https://nodejs.org/docs/latest-v26.x/api/dns.html#supported-getaddrinfo-flags">supported <code>getaddrinfo</code></a> flags. Multiple flags may be
 passed by bitwise <code>OR</code>ing their values.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:77</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/dns.d.ts:30</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="order"><code class="tsd-tag">Optional</code><span>order</span><a href="#order" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">order</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;ipv4first&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ipv6first&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;verbatim&quot;</span></div>
 <div class="tsd-comment tsd-typography"><p>When <code>verbatim</code>, the resolved addresses are returned unsorted. When <code>ipv4first</code>, the resolved addresses are sorted
 by placing IPv4 addresses before IPv6 addresses. When <code>ipv6first</code>, the resolved addresses are sorted by placing IPv6
 addresses before IPv4 addresses. Default value is configurable using
-setDefaultResultOrder or <a href="https://nodejs.org/docs/latest-v24.x/api/cli.html#--dns-result-orderorder"><code>--dns-result-order</code></a>.</p>
+setDefaultResultOrder or <a href="https://nodejs.org/docs/latest-v26.x/api/cli.html#--dns-result-orderorder"><code>--dns-result-order</code></a>.</p>
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-default">
@@ -82,7 +82,7 @@ setDefaultResultOrder or <a href="https://nodejs.org/docs/latest-v24.x/api/cli.h
 <h4 class="tsd-anchor-link" id="since">Since<a href="#since" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>v22.1.0</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:91</li></ul></aside></section>
+<li>Defined in node_modules/@types/node/dns.d.ts:44</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="verbatim"><code class="tsd-tag">Optional</code><span class="deprecated">verbatim</span><a href="#verbatim" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">verbatim</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -100,7 +100,7 @@ addresses are placed before IPv6 addresses. This option will be deprecated in fa
 <h4 class="tsd-anchor-link" id="deprecated">Deprecated<a href="#deprecated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Please use <code>order</code> option</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@types/node/dns.d.ts:99</li></ul></aside></section></section></details></div>
+<li>Defined in node_modules/@types/node/dns.d.ts:52</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

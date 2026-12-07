@@ -57,7 +57,7 @@
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^10.0.1",
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^24.1.0",
+    "@types/node": "^26.0.0",
     "@types/sprintf-js": "^1.1.4",
     "@types/temp": "^0.9.4",
     "@typescript-eslint/eslint-plugin": "^8.60.1",

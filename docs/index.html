@@ -112,7 +112,7 @@
 <h2 id="creating-a-new-api" class="tsd-anchor-link">Creating a new API<a href="#creating-a-new-api" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><a id="create-api"></a></p>
 <p>This is a short guide to creating your first API using <code>ts-lambda-api</code>. It is somewhat opinionated about project structure, but most of this can be easily customized.</p>
-<p><strong>Note: Node.js v24.x &amp; Typescript v5.9.x are recommended. Other versions may work perfectly fine, but have not been tested.</strong></p>
+<p><strong>Note: Node.js v26.x &amp; Typescript v5.9.x are recommended. Other versions may work perfectly fine, but have not been tested.</strong></p>
 <ul>
 <li>
 <p>Create a directory for your project and run <code>npm init</code> to create your <code>package.json</code></p>
@@ -222,7 +222,7 @@
 <li>If you use a non-AWS or OS-only base image, you must include the runtime interface client (<code>aws-lambda-ric</code> for Node.js).</li>
 </ul>
 <h4 id="aws-nodejs-base-image-example" class="tsd-anchor-link">AWS Node.js base image example<a href="#aws-nodejs-base-image-example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
-<pre><code class="dockerfile">FROM public.ecr.aws/lambda/nodejs:22
+<pre><code class="dockerfile">FROM public.ecr.aws/lambda/nodejs:26
 
 WORKDIR ${LAMBDA_TASK_ROOT}
 
@@ -240,7 +240,7 @@ CMD ["dist/api.handler"]
 
 <p>AWS supports overriding the Dockerfile <code>ENTRYPOINT</code>, <code>CMD</code>, and working directory with Lambda <code>ImageConfig</code> if you need to change them without rebuilding the image.</p>
 <h4 id="non-aws-base-image-example" class="tsd-anchor-link">Non-AWS base image example<a href="#non-aws-base-image-example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
-<pre><code class="dockerfile">FROM node:22-bookworm-slim
+<pre><code class="dockerfile">FROM node:26-bookworm-slim
 
 ENV NPM_CONFIG_CACHE=/tmp/.npm
 
