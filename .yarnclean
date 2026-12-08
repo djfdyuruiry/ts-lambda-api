@@ -17,7 +17,6 @@ examples
 
 # code coverage directories
 coverage
-.nyc_output
 
 # build scripts
 Makefile
@@ -54,9 +53,8 @@ LICENSE
 *.txt
 
 # below modules are broken by the above rules, exclude them from cleaning
-!nyc/**/*
 !typedoc-default-themes/**/*
-!xunit-viewer/**/*
+!jest-junit/**/*
 !istanbul-reports/**/*
 !yaml/**/*
 # @types/node >=26 references test/reporters.d.ts from index.d.ts (node:test reporters API)

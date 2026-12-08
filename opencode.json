@@ -11,6 +11,13 @@
           "FASTMCP_LOG_LEVEL": "ERROR",
           "AWS_DOCUMENTATION_PARTITION": "aws"
         }
+      },
+      "npm-package-docs": {
+        "type": "local",
+        "command": [
+          "npx",
+          "meanands/npm-package-docs-mcp"
+        ]
       }
     }
   }

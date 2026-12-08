@@ -1225,16 +1225,9 @@ INFO Server - Processing API request event for path: /test/
 INFO Endpoint - [GET] /test - Authenticating request
 ERROR Endpoint - [GET] /test - Error processing endpoint request
 Error: authenticate failed
-    at TestAuthFilter.authenticate (/home/matthew/src/ts/ts-lambda-api/tests/src/test-components/TestAuthFilter.ts:25:19)
-    at Endpoint.authenticateRequest (/home/matthew/src/ts/ts-lambda-api/dist/api/Endpoint.js:15:2640)
+    at TestAuthFilter.authenticate (tests/src/test-components/TestAuthFilter.ts:25:19)
+    at Endpoint.authenticateRequest (dist/api/Endpoint.js:15:2640)
     at processTicksAndRejections (internal/process/task_queues.js:86:5)
-    at process.runNextTicks [as _tickCallback] (internal/process/task_queues.js:56:3)
-    at Function.Module.runMain (internal/modules/cjs/loader.js:880:11)
-    at runMain (/home/matthew/.node-spawn-wrap-13541-13c0098ec456/node:68:10)
-    at Function.<anonymous> (/home/matthew/.node-spawn-wrap-13541-13c0098ec456/node:171:5)
-    at Object.<anonymous> (/home/matthew/src/ts/ts-lambda-api/node_modules/nyc/bin/wrap.js:23:4)
-    at Module._compile (internal/modules/cjs/loader.js:816:30)
-    at Object.Module._extensions..js (internal/modules/cjs/loader.js:827:10)
 ```
 
 If you set the `format` to `json` the log messages will look like this:

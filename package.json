@@ -1,7 +1,7 @@
 {
   "name": "ts-lambda-api",
   "description": "Build REST API's using Typescript & AWS Lambda. Support for decorator based routing and dependency injection using InversifyJS. This project is built on top of the wonderful lambda-api package.",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/djfdyuruiry/ts-lambda-api.git"
@@ -27,18 +27,6 @@
     "LICENSE",
     "dist/**/*"
   ],
-  "nyc": {
-    "check-coverage": true,
-    "per-file": true,
-    "lines": 70,
-    "statements": 70,
-    "functions": 70,
-    "branches": 50,
-    "exclude": [
-      "tests/**/*",
-      "src/util/RequestBuilder.ts"
-    ]
-  },
   "dependencies": {
     "@types/aws-lambda": "^8.10.162",
     "fast-json-patch": "^3.1.1",
@@ -47,7 +35,6 @@
     "marky": "~1.2.5",
     "openapi3-ts": "^4.6.0",
     "reflect-metadata": "^0.2.2",
-    "semver": "^7.8.2",
     "sprintf-js": "^1.1.3"
   },
   "devDependencies": {
@@ -56,13 +43,13 @@
     "@eslint/compat": "^2.1.0",
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.0.0",
     "@types/sprintf-js": "^1.1.4",
     "@types/temp": "^0.9.4",
     "@typescript-eslint/eslint-plugin": "^8.60.1",
     "@typescript-eslint/parser": "^8.60.1",
-    "alsatian": "^3.2.1",
     "eslint": "^10.4.1",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsdoc": "^63.0.2",
@@ -70,22 +57,18 @@
     "fs-extra": "^11.3.5",
     "globals": "^17.6.0",
     "improved-yarn-audit": "^3.0.3",
+    "jest": "^30.2.0",
+    "jest-junit": "^17.0.0",
     "js-yaml": "^4.2.0",
-    "junit-bark": "^1.3.1",
     "md5-file": "^5.0.0",
-    "nyc": "^18.0.0",
-    "tap-spec": "^5.0.0",
     "temp": "^0.9.4",
+    "ts-jest": "^29.4.0",
     "typedoc": "^0.28.8",
     "typedoc-plugin-missing-exports": "^4.0.0",
-    "typescript": "~5.9.3"
+    "typescript": "^5.9.3"
   },
   "resolutions": {
-    "fast-xml-builder": "^1.1.7",
-    "lodash": "^4.18.0",
-    "semver": "^7.5.2",
-    "tmp": "^0.2.6",
-    "trim": "^1.0.1"
+    "glob": "^14.0.6"
   },
   "packageManager": "yarn@1.22.22"
 }

@@ -1,152 +1,155 @@
-import { Expect, Test, TestCase, TestFixture } from "alsatian"
-
 import { RequestBuilder } from "../../dist/ts-lambda-api"
 
 import { TestBase } from "./TestBase"
 import { TestAuthFilter } from "./test-components/TestAuthFilter"
 
-@TestFixture()
-export class AuthFilterTests extends TestBase {
-    @TestCase(null)
-    @TestCase(undefined)
-    @Test()
-    public async when_invalid_api_auth_filter_is_passed_to_app_then_throws_an_error(invalidAuthFilter: TestAuthFilter) {
-        Expect(() => this.app.middlewareRegistry.addAuthFilter(invalidAuthFilter))
-            .toThrow()
-    }
+class AuthFilterTests extends TestBase {}
 
-    @Test()
-    public async when_api_auth_filter_configured_and_request_is_made_then_filter_is_invoked() {
-        let authFilter = new TestAuthFilter("luke", "vaderismydad")
+describe("AuthFilterTests", () => {
+    let test: AuthFilterTests
 
-        this.app.middlewareRegistry.addAuthFilter(authFilter)
+    beforeEach(() => {
+        test = new AuthFilterTests()
+        test.setup()
+    })
 
-        await this.sendRequest(
+    describe.each([
+        [null],
+        [undefined]
+    ])("when_invalid_api-auth_filter_is_passed_to_app_then_throws_an_error(%s)", (invalidAuthFilter) => {
+        it("throws", () => {
+            expect(() => test.app.middlewareRegistry.addAuthFilter(invalidAuthFilter as any))
+                .toThrow()
+        })
+    })
+
+    it("when_api_auth_filter_configured_and_request_is_made_then_filter_is_invoked", async () => {
+        const authFilter = new TestAuthFilter("luke", "vaderismydad")
+        test.app.middlewareRegistry.addAuthFilter(authFilter)
+
+        await test.sendRequest(
             RequestBuilder.get("/test")
                 .basicAuth("luke", "vaderismydad")
                 .build()
         )
 
-        Expect(authFilter.wasInvoked).toBeTruthy()
-    }
+        expect(authFilter.wasInvoked).toBeTruthy()
+    })
 
-    @Test()
-    public async when_api_auth_filter_configured_and_request_is_made_then_credentials_are_passed_to_filter() {
-        let authFilter = new TestAuthFilter("luke", "vaderismydad")
+    it("when_api_auth_filter_configured_and_request_is_made_then_credentials_are_passed_to_filter", async () => {
+        const authFilter = new TestAuthFilter("luke", "vaderismydad")
+        test.app.middlewareRegistry.addAuthFilter(authFilter)
 
-        this.app.middlewareRegistry.addAuthFilter(authFilter)
-
-        await this.sendRequest(
+        await test.sendRequest(
             RequestBuilder.get("/test")
                 .basicAuth("luke", "vaderismydad")
                 .build()
         )
 
-        Expect(authFilter.passedCredentials.username).toEqual("luke")
-        Expect(authFilter.passedCredentials.password).toEqual("vaderismydad")
-    }
+        expect(authFilter.passedCredentials.username).toEqual("luke")
+        expect(authFilter.passedCredentials.password).toEqual("vaderismydad")
+    })
 
-    @TestCase("vaderismydad", 200)
-    @TestCase("whoismydad?", 401)
-    @Test()
-    public async when_api_auth_filter_configured_and_credentials_passed_then_valid_endpoint_request_returns_correct_status(password: string, expectedStatus: number) {
-        this.app.middlewareRegistry.addAuthFilter(
+    describe.each([
+        ["vaderismydad", 200],
+        ["whoismydad?", 401]
+    ])("when_api_auth_filter_configured_and_credentials_passed_then_valid_endpoint_request_returns_correct_status(%s)", (password, expectedStatus) => {
+        it(`returns ${expectedStatus}`, async () => {
+            test.app.middlewareRegistry.addAuthFilter(
+                new TestAuthFilter("luke", "vaderismydad")
+            )
+
+            const response = await test.sendRequest(
+                RequestBuilder.get("/test")
+                    .basicAuth("luke", password)
+                    .build()
+            )
+
+            expect(response.statusCode).toEqual(expectedStatus)
+        })
+    })
+
+    it("when_api_auth_filter_configured_and_no_credentials_passed_then_valid_endpoint_request_returns_401_unauthorized", async () => {
+        test.app.middlewareRegistry.addAuthFilter(
             new TestAuthFilter("luke", "vaderismydad")
         )
 
-        let response = await this.sendRequest(
-            RequestBuilder.get("/test")
-                .basicAuth("luke", password)
-                .build()
-        )
-
-        Expect(response.statusCode).toEqual(expectedStatus)
-    }
-
-    @Test()
-    public async when_api_auth_filter_configured_and_no_credentials_passed_then_valid_endpoint_request_returns_401_unauthorized() {
-        this.app.middlewareRegistry.addAuthFilter(
-            new TestAuthFilter("luke", "vaderismydad")
-        )
-
-        let response = await this.sendRequest(
-            RequestBuilder.get("/test")
-                .build()
-        )
-
-        Expect(response.statusCode).toEqual(401)
-    }
-
-    @Test()
-    public async when_api_auth_filter_configured_then_401_unauthorized_response_contains_www_authenticate_header() {
-        this.app.middlewareRegistry.addAuthFilter(
-            new TestAuthFilter("luke", "vaderismydad")
-        )
-
-        let response = await this.sendRequest(
+        const response = await test.sendRequest(
             RequestBuilder.get("/test")
                 .build()
         )
 
-        Expect(response.headers["www-authenticate"]).toBeDefined()
-    }
+        expect(response.statusCode).toEqual(401)
+    })
 
-    @Test()
-    public async when_api_auth_filter_configured_then_401_unauthorized_response_contains_basic_www_authenticate_header() {
-        this.app.middlewareRegistry.addAuthFilter(
+    it("when_api_auth_filter_configured_then_401_unauthorized_response_contains_www_authenticate_header", async () => {
+        test.app.middlewareRegistry.addAuthFilter(
             new TestAuthFilter("luke", "vaderismydad")
         )
 
-        let response = await this.sendRequest(
+        const response = await test.sendRequest(
             RequestBuilder.get("/test")
                 .build()
         )
 
-        Expect(response.headers["www-authenticate"]).toEqual("Basic")
-    }
+        expect(response.headers["www-authenticate"]).toBeDefined()
+    })
 
-    @TestCase("/test-no-auth")
-    @TestCase("/test/no-auth")
-    @Test()
-    public async when_api_auth_filter_configured_and_credentials_not_passed_then_valid_no_auth_endpoint_request_returns_200_ok(path: string) {
-        this.app.middlewareRegistry.addAuthFilter(
+    it("when_api_auth_filter_configured_then_401_unauthorized_response_contains_basic_www_authenticate_header", async () => {
+        test.app.middlewareRegistry.addAuthFilter(
             new TestAuthFilter("luke", "vaderismydad")
         )
 
-        let response = await this.sendRequest(
-            RequestBuilder.get(path).build()
+        const response = await test.sendRequest(
+            RequestBuilder.get("/test")
+                .build()
         )
 
-        Expect(response.statusCode).toEqual(200)
-    }
+        expect(response.headers["www-authenticate"]).toEqual("Basic")
+    })
 
-    @Test()
-    public async when_api_auth_filter_configured_and_filter_throws_error_then_request_returns_500_server_error() {
-        this.app.middlewareRegistry.addAuthFilter(
+    describe.each([
+        ["/test-no-auth"],
+        ["/test/no-auth"]
+    ])("when_api_auth_filter_configured_and_credentials_not_passed_then_valid_no_auth_endpoint_request_returns_200_ok(%s)", (path) => {
+        it("returns 200", async () => {
+            test.app.middlewareRegistry.addAuthFilter(
+                new TestAuthFilter("luke", "vaderismydad")
+            )
+
+            const response = await test.sendRequest(
+                RequestBuilder.get(path).build()
+            )
+
+            expect(response.statusCode).toEqual(200)
+        })
+    })
+
+    it("when_api_auth_filter_configured_and_filter_throws_error_then_request_returns_500_server_error", async () => {
+        test.app.middlewareRegistry.addAuthFilter(
             new TestAuthFilter("luke", "vaderismydad", true)
         )
 
-        let response = await this.sendRequest(
+        const response = await test.sendRequest(
             RequestBuilder.get("/test")
                 .basicAuth("luke", "vaderismydad")
                 .build()
         )
 
-        Expect(response.statusCode).toEqual(500)
-    }
+        expect(response.statusCode).toEqual(500)
+    })
 
-    @Test()
-    public async when_api_auth_filter_configured_and_credentials_passed_then_endpoint_is_passed_current_principal() {
-        this.app.middlewareRegistry.addAuthFilter(
+    it("when_api_auth_filter_configured_and_credentials_passed_then_endpoint_is_passed_current_principal", async () => {
+        test.app.middlewareRegistry.addAuthFilter(
             new TestAuthFilter("stoat", "ihavenoideawhatiam")
         )
 
-        let response = await this.sendRequest(
+        const response = await test.sendRequest(
             RequestBuilder.get("/test/user-test")
                 .basicAuth("stoat", "ihavenoideawhatiam")
                 .build()
         )
 
-        Expect(response.body).toEqual("stoat")
-    }
-}
+        expect(response.body).toEqual("stoat")
+    })
+})

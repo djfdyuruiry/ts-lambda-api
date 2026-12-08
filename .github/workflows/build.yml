@@ -9,6 +9,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: write
     steps:
       - uses: actions/checkout@v7
 
@@ -19,6 +23,18 @@ jobs:
       - name: Test
         shell: bash -l -eo pipefail {0}
         run: nvm use && yarn test
+
+      - name: Publish Test Results
+        uses: dorny/test-reporter@v3
+        if: ${{ !cancelled() }}
+        with:
+          name: Jest Tests
+          path: .test_results/results.xml
+          reporter: jest-junit
+          # dorny/test-reporter v3 defaults to use-actions-summary: 'true', which only
+          # appends the report to the job summary page and never creates a check run.
+          # 'false' makes it create the visible "Jest Tests" check run on the PR.
+          use-actions-summary: 'false'
 
   smoke-test:
     name: Lambda runtime smoke test (nodejs:${{ matrix.runtime }})
