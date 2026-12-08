@@ -6,9 +6,12 @@ module.exports = {
   roots: ['<rootDir>/tests/js'],
   testMatch: ['**/*.tests.js', '**/*Tests.js'],
   coverageDirectory: 'coverage',
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', {}]
+  },
   collectCoverageFrom: [
-    'src/**/*.ts',
-    '!src/util/RequestBuilder.ts'
+    'dist/**/*.js',
+    '!dist/util/RequestBuilder.js'
   ],
   coverageThreshold: {
     global: {
