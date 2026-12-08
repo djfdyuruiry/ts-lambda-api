@@ -34,6 +34,18 @@ package contains `dist/**` plus README and LICENSE).
   audit gate + smoke test on nodejs:26) and `smoke-test` job (matrix over
   nodejs 22/24/26).
 
+## MCP servers
+
+`opencode.json` (repo root) registers MCP servers available to agents in this repo:
+
+- **`npm-package-docs`** — `npx meanands/npm-package-docs-mcp`. Fetches a package's
+  current README/docs from the npm registry via the `get_docs_for_npm_package` tool
+  (input: `{ packageName }`). Use it before upgrading, adding, or writing an audit
+  exclusion for a dependency to confirm its usage, options, and breaking changes,
+  rather than relying on memory or possibly-stale docs.
+- **`aws-docs`** — `uvx awslabs.aws-documentation-mcp-server@latest`. AWS service
+  documentation search and read; useful for Lambda runtime and deployment questions.
+
 ## Build & test
 
 Requirements: a Unix shell (build scripts are Bash — Windows via Git Bash/WSL),
@@ -117,5 +129,14 @@ and the user has explicitly approved the changes.**
   `yarn install --force`.
 - `.iyarc` holds audit exclusions with justifications and review dates; CI fails
   on stale exclusions (`--fail-on-missing-exclusions`).
+- **Fix audit advisories with `resolutions` before reaching for `.iyarc`.** When
+  `yarn audit` flags a transitive dependency, first try forcing a safe version via a
+  `resolutions` entry in `package.json` (e.g. `"glob": "^14.0.6"`) and re-run the
+  audit. Only add a `.iyarc` exclusion when the fix is genuinely unreachable — the
+  blocking dependent pins an exact version with no safe release inside its declared
+  range. `.iyarc` entries are standing, reviewed exceptions that CI enforces, so
+  treat them as a last resort. After adding a resolution, confirm it actually clears
+  the advisory, and drop any resolution that no longer has a dependent (dead ones
+  leave orphaned lockfile entries).
 - Generated artifacts: `docs/` (typedoc output) is committed; `dist/`,
   `tests/js`, `coverage/`, `.test_results/` are gitignored.
