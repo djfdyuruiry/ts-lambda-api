@@ -55,7 +55,7 @@ recent tags (`git tag --sort=-creatordate | head -10`) and ask.
 
 5. **Drift check** — the build must leave ZERO git changes:
    - `git status --porcelain` must be empty. Build artifacts (`dist/`,
-     `tests/js/`, `coverage/`, `.nyc_output/`, `.test_results/`) are gitignored
+     `tests/js/`, `coverage/`, `.test_results/`) are gitignored
      and must NOT appear.
    - `git diff --stat` must be empty. In particular:
      - `docs/` — typedoc output is committed; it must regenerate
@@ -76,8 +76,8 @@ recent tags (`git tag --sort=-creatordate | head -10`) and ask.
   will likely fail the audit stage — for historical tags report this as an
   expected finding, not a defect to fix.
 - Running `scripts/runTests.sh` directly requires
-  `PATH="$PWD/node_modules/.bin:$PATH"` or nyc/alsatian are not found and the
-  TAP file comes out empty. Via `yarn test` yarn adds it automatically.
+  `PATH="$PWD/node_modules/.bin:$PATH"` or jest is not found and the test run
+  fails. Via `yarn test` yarn adds it automatically.
 - The smoke stage needs Docker and pulls the Lambda base image on first run
   (~1 min per runtime). A Docker-unavailable failure at this stage is
   environmental — say so explicitly in the report rather than calling the

@@ -20,6 +20,14 @@ jobs:
         shell: bash -l -eo pipefail {0}
         run: nvm use && yarn test
 
+      - name: Publish Test Results
+        uses: dorny/test-reporter@v3
+        if: ${{ !cancelled() }}
+        with:
+          name: Jest Tests
+          path: .test_results/results.xml
+          reporter: jest-junit
+
   smoke-test:
     name: Lambda runtime smoke test (nodejs:${{ matrix.runtime }})
     runs-on: ubuntu-latest

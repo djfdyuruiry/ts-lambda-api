@@ -84,9 +84,10 @@ user decision.
    - `npx tsc` (emits `dist/`) then `corepack yarn build-tests`
    - `PATH="$PWD/node_modules/.bin:$PATH" bash scripts/runTests.sh`
      — node_modules/.bin MUST be on PATH; a bare `bash scripts/runTests.sh` fails with
-     an empty TAP file because `nyc`/`alsatian` are not found. Expect exit 0 and check
-     the pass/fail counts in `.test_results/results.tap` (`grep -c '^ok '` /
-     `grep -c '^not ok'`).
+      an empty test output because jest is not found. Expect exit 0 and check
+      the pass/fail counts in the Jest output or
+      `.test_results/results.xml` (JUnit XML). Coverage thresholds are enforced by
+      `jest.config.js`.
 
 8. **Verify AWS Lambda runtime support** — the package executes inside the AWS
    Lambda Node.js runtimes, where local test runs cannot see runtime-specific
@@ -123,7 +124,7 @@ user decision.
   Node's DEP0169 `url.parse()` deprecation warning leaks into yarn's output; it
   parses the rest fine. Judge by the exit code and the Found/ignored counts.
 - `tests/js` and `dist` are gitignored; test runs also create `coverage/`,
-  `.nyc_output/`, `.test_results/` (all gitignored).
+  `.test_results/` (all gitignored).
 - `yarn build` regenerates all of `docs/` — expect a large docs diff; that matches
   repo convention for upgrade commits (check `git show --stat` of a previous release).
 - Dependabot branches may already exist for some of the failing advisories

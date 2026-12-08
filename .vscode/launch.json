@@ -6,13 +6,12 @@
             "request": "launch",
             "name": "Run Tests",
             "preLaunchTask": "npm: build-all",
-            "program": "${workspaceFolder}/node_modules/.bin/alsatian",
+            "program": "${workspaceFolder}/node_modules/.bin/jest",
             "cwd": "${workspaceFolder}",
             "outputCapture": "std",
             "console": "integratedTerminal",
             "args": [
-                "--tap",
-                "./tests/js/**/*Tests.js"
+                "--verbose"
             ],
             // the below settings are required, otherwise debugging is flaky
             // "protocol": "inspector",
